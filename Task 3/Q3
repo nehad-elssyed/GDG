@@ -1,0 +1,46 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    float balance = 1000;
+    int choice;
+    float amount;
+
+    cout << "Welcome to our Bank\n";
+    cout << "1. Deposit\n";
+    cout << "2. Withdraw\n";
+    cout << "3. Check Balance\n";
+    cout << "Enter your choice: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        cout << "Enter amount to deposit: ";
+        cin >> amount;
+        if (amount > 0) {
+            balance = balance + amount;
+            cout << "Deposit Successful! Current Balance: " << balance << " EGP\n";
+        }
+        else {
+            cout << "Invalid amount\n";
+        }
+    }
+    else if (choice == 2) {
+        cout << "Enter amount to withdraw: ";
+        cin >> amount;
+        if (amount > 0 && amount <= balance) {
+            balance = balance - amount;
+            cout << "Withdrawal Successful! Current Balance: " << balance << " EGP\n";
+        }
+        else {
+            cout << "Invalid amount or insufficient balance\n";
+        }
+    }
+    else if (choice == 3) {
+        cout << "Current Balance: " << balance << " EGP\n";
+    }
+    else {
+        cout << "Invalid Choice\n";
+    }
+
+    return 0;
+}
